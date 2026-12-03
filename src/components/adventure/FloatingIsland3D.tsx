@@ -175,6 +175,74 @@ export function FloatingIsland3D({
 
     let riverUpdate: ((elapsed: number) => void) | null = null;
 
+    // Helper function to add attractive small details to islands
+    const addIslandDetails = (island: THREE.Group, cfg: IslandPlacement, idx: number) => {
+      const detailSeed = cfg.seed + idx * 7.3;
+      const numDetails = Math.floor(cfg.width * cfg.depth * 0.8); // Scale with island size
+      
+      for (let d = 0; d < numDetails; d++) {
+        const angle = (d / numDetails) * Math.PI * 2 + detailSeed * 1.3;
+        const radius = 0.4 + Math.random() * 0.6;
+        const rx = cfg.width * 0.25 * radius;
+        const rz = cfg.depth * 0.25 * radius;
+        const x = Math.cos(angle) * rx;
+        const z = Math.sin(angle) * rz;
+        const y = 0.48;
+
+        const detailType = (d + Math.floor(detailSeed * 10)) % 6;
+        
+        if (detailType === 0) {
+          // Small flowers - pink/yellow/white/blue
+          const colors = [0xf472b6, 0xfbbf24, 0xfef08a, 0xfda4af, 0xbfdbfe];
+          const fl = createFlowerPlant(colors[(d + idx) % colors.length]);
+          fl.position.set(x, y, z);
+          fl.rotation.y = Math.random() * Math.PI * 2;
+          fl.scale.setScalar(0.7 + Math.random() * 0.5);
+          island.add(fl);
+        } else if (detailType === 1) {
+          // Grass tufts
+          const gt = createGrassTuft(d + idx * 20);
+          gt.position.set(x, y - 0.02, z);
+          gt.rotation.y = Math.random() * Math.PI * 2;
+          gt.scale.setScalar(0.6 + Math.random() * 0.4);
+          island.add(gt);
+        } else if (detailType === 2) {
+          // Small bushes
+          const bush = createBush(d + idx * 30);
+          bush.position.set(x, y, z);
+          bush.rotation.y = Math.random() * Math.PI * 2;
+          bush.scale.setScalar(0.5 + Math.random() * 0.4);
+          island.add(bush);
+        } else if (detailType === 3) {
+          // Mushroom clusters (small)
+          const mush = createMushroomCluster(false, d + idx * 40);
+          mush.position.set(x, y, z);
+          mush.rotation.y = Math.random() * Math.PI * 2;
+          mush.scale.setScalar(0.5 + Math.random() * 0.3);
+          island.add(mush);
+        } else if (detailType === 4) {
+          // Small crystal formations
+          const crystalColors = [0x38bdf8, 0xa855f7, 0x2dd4bf, 0xf472b6, 0xfbbf24];
+          const crystal = createCrystalFormation(
+            crystalColors[(d + idx) % crystalColors.length],
+            0.25 + Math.random() * 0.2,
+            0.3 + Math.random() * 0.2
+          );
+          crystal.position.set(x, y + 0.1, z);
+          crystal.rotation.y = Math.random() * Math.PI * 2;
+          island.add(crystal);
+        } else {
+          // Tiny rock/pebble clusters
+          const rockVariant = smallVariants[(d + idx) % smallVariants.length];
+          const rock = createSmallRock(rockVariant, d + idx * 50);
+          rock.position.set(x, y - 0.05, z);
+          rock.rotation.y = Math.random() * Math.PI * 2;
+          rock.scale.setScalar(0.4 + Math.random() * 0.3);
+          island.add(rock);
+        }
+      }
+    };
+
     // Connected Adventure Route: Curved stone-tile path from Starting -> Main -> Intermediate
     const pathCurve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(-8.2, 1.28, 2.8),
@@ -236,6 +304,9 @@ export function FloatingIsland3D({
         rock.position.set(Math.cos(angle) * rx, 0.45, Math.sin(angle) * rz);
         island.add(rock);
       }
+
+      // Add attractive small details to ALL islands (flowers, bushes, grass, mushrooms, crystals)
+      addIslandDetails(island, cfg, idx);
 
       // Original island decorations (unchanged)
       if (cfg.role === "main") {
@@ -443,6 +514,21 @@ export function FloatingIsland3D({
         island.add(tuft);
       }
 
+      // Add attractive details to spawned islands too
+      const spawnedCfg: IslandPlacement = {
+        id: `spawned-${spawnIndex}`,
+        role: "intermediate",
+        type: isBig ? "main" : "small",
+        position: [nextIslandX, y, z],
+        rotationY: (spawnIndex % 3) * 0.25 - 0.2,
+        width: w,
+        depth: d,
+        height: h,
+        seed: 12.5 + spawnIndex * 2.3,
+        rockDensity: isBig ? 8 : 4,
+      };
+      addIslandDetails(island, spawnedCfg, spawnIndex + 100);
+
       worldGroup.add(island);
 
       // Assign level index to this spawned island (connected by stone path)
@@ -471,6 +557,21 @@ export function FloatingIsland3D({
         const sideTuft = createGrassTuft(spawnIndex + 3);
         sideTuft.position.set(0.5, 0.45, 0.3);
         tinyIsland.add(sideTuft);
+
+        // Add small details to tiny island too
+        const tinyCfg: IslandPlacement = {
+          id: `tiny-${spawnIndex}`,
+          role: "distant",
+          type: "small",
+          position: [nextIslandX - 1.5, sideY, sideZ],
+          rotationY: 0,
+          width: 2.6,
+          depth: 2.2,
+          height: 2.2,
+          seed: 30 + spawnIndex * 1.9,
+          rockDensity: 2,
+        };
+        addIslandDetails(tinyIsland, tinyCfg, spawnIndex + 200);
 
         worldGroup.add(tinyIsland);
         islandMeshes.push({
