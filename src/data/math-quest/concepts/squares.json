@@ -1,0 +1,43 @@
+{
+  "id": "square-ending-in-5",
+  "title": "Square of Numbers Ending in 5",
+  "category": "squares",
+  "difficulty": "beginner",
+  "learning": {
+    "objective": "Calculate squares of numbers ending in 5 mentally.",
+    "pattern": "Numbers whose units digit is 5.",
+    "formula": "(10n + 5)^2 = n * (n + 1) * 100 + 25",
+    "steps": [
+      "Remove the last digit 5.",
+      "Multiply the remaining number by its successor.",
+      "Append 25 to the result."
+    ],
+    "applicability": {
+      "lastDigit": 5,
+      "operation": "square",
+      "numberType": "positive_integer"
+    }
+  },
+  "examples": [
+    {
+      "question": "45²",
+      "answer": 2025,
+      "steps": [
+        "Remove 5: 4",
+        "Multiply 4 × 5 = 20",
+        "Append 25",
+        "Final answer: 2025"
+      ]
+    },
+    {
+      "question": "85²",
+      "answer": 7225,
+      "steps": [
+        "Remove 5: 8",
+        "Multiply 8 × 9 = 72",
+        "Append 25",
+        "Final answer: 7225"
+      ]
+    }
+  ]
+}

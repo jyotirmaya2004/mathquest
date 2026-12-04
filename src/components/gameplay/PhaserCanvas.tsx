@@ -73,7 +73,7 @@ export const PhaserCanvas = forwardRef<PhaserCanvasHandle, PhaserCanvasProps>(
     return (
       <div
         ref={containerRef}
-        className="w-full overflow-hidden rounded-2xl border border-[#d4af37]/20 bg-[#070d12]"
+        className="w-full overflow-hidden rounded-2xl border border-[#0f172a]/10 bg-[#070d12] shadow-md"
       />
     );
   }

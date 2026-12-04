@@ -1,0 +1,19 @@
+{
+  "levels": [
+    { "id": 1, "name": "Number Explorer", "difficulty": "Very Easy", "techniqueCount": 20 },
+    { "id": 2, "name": "Number Pattern Recognition", "difficulty": "Very Easy", "techniqueCount": 20 },
+    { "id": 3, "name": "Addition Master", "difficulty": "Easy", "techniqueCount": 20 },
+    { "id": 4, "name": "Subtraction Master", "difficulty": "Easy", "techniqueCount": 20 },
+    { "id": 5, "name": "Multiplication Basics", "difficulty": "Easy", "techniqueCount": 20 },
+    { "id": 6, "name": "Advanced Multiplication Tricks", "difficulty": "Medium", "techniqueCount": 20 },
+    { "id": 7, "name": "Division Master", "difficulty": "Medium", "techniqueCount": 20 },
+    { "id": 8, "name": "Squares and Square Roots", "difficulty": "Medium", "techniqueCount": 20 },
+    { "id": 9, "name": "Cubes and Cube Roots", "difficulty": "Medium", "techniqueCount": 20 },
+    { "id": 10, "name": "Fractions and Decimals", "difficulty": "Medium", "techniqueCount": 20 },
+    { "id": 11, "name": "Percentage and Ratio", "difficulty": "Medium", "techniqueCount": 20 },
+    { "id": 12, "name": "Algebraic Intelligence", "difficulty": "Hard", "techniqueCount": 20 },
+    { "id": 13, "name": "Speed Mathematics", "difficulty": "Hard", "techniqueCount": 20 },
+    { "id": 14, "name": "Competitive Exam Mathematics", "difficulty": "Very Hard", "techniqueCount": 20 },
+    { "id": 15, "name": "Mathematical Intelligence", "difficulty": "Expert", "techniqueCount": 20 }
+  ]
+}

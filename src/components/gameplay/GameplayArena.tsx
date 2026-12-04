@@ -169,7 +169,7 @@ export function GameplayArena({
             setTimeLeft(level.timePerQuestion);
             inputRef.current?.focus();
           }
-        }, 420);
+        }, 160);
       } else {
         playWrong();
         phaserRef.current?.triggerWrong();
@@ -182,7 +182,7 @@ export function GameplayArena({
         if (nextEnergy <= 0) {
           finishGame(false, correctCount, score, bestCombo);
         } else {
-          window.setTimeout(() => setFeedback("idle"), 400);
+          window.setTimeout(() => setFeedback("idle"), 200);
         }
       }
     },
@@ -287,12 +287,12 @@ export function GameplayArena({
       {/* Minimal Gameplay HUD */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-[11px] tracking-[0.2em] text-[#d4af37] uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.2em] text-[#a67c1e] uppercase">
             {currentQuestion
               ? TECHNIQUES[currentQuestion.techniqueId].name
               : level.subtitle}
           </p>
-          <h2 className="font-display text-lg font-semibold text-[#f3efe6]">
+          <h2 className="font-display text-lg font-semibold text-[#0f172a]">
             {level.title}
           </h2>
         </div>
@@ -307,23 +307,23 @@ export function GameplayArena({
                 className={cn(
                   "h-4 w-4 transition-colors",
                   i < energy
-                    ? "fill-[#e11d48] text-[#e11d48]"
-                    : "text-white/15"
+                    ? "fill-[#be123c] text-[#be123c]"
+                    : "text-[#0f172a]/20"
                 )}
               />
             ))}
           </div>
 
           {/* Score & Combo */}
-          <div className="glass-panel rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#f3efe6]">
-            {score} pts {combo > 1 && <span className="text-[#d4af37]">({combo}x)</span>}
+          <div className="rounded-full bg-white/85 px-3.5 py-1.5 text-xs font-semibold text-[#0f172a] shadow-sm">
+            {score} pts {combo > 1 && <span className="text-[#a67c1e]">({combo}x)</span>}
           </div>
 
           {/* Timer */}
           <div
             className={cn(
-              "glass-panel rounded-full px-3.5 py-1.5 text-xs font-semibold",
-              timeLeft <= 6 ? "text-[#e11d48]" : "text-[#2dd4bf]"
+              "rounded-full bg-white/85 px-3.5 py-1.5 text-xs font-semibold shadow-sm",
+              timeLeft <= 6 ? "text-[#be123c]" : "text-[#0f766e]"
             )}
           >
             {timeLeft}s
@@ -333,7 +333,7 @@ export function GameplayArena({
             type="button"
             onClick={() => setPaused(true)}
             aria-label="Pause game"
-            className="glass-panel flex h-9 w-9 items-center justify-center rounded-full text-[#f3efe6] hover:border-[#d4af37]/50"
+            className="flex h-9 w-9 items-center justify-center rounded-full bg-white/85 text-[#0f172a] shadow-sm transition-colors hover:bg-white"
           >
             <Icon name="Pause" className="h-4 w-4" />
           </button>
@@ -342,16 +342,16 @@ export function GameplayArena({
 
       {/* Boss Health Bar */}
       {level.isBoss && (
-        <div className="mb-4 rounded-xl border border-[#e11d48]/30 bg-[#140b10] p-3">
+        <div className="mb-4 rounded-xl border border-[#be123c]/25 bg-white/88 p-3 shadow-sm">
           <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="font-display text-[#f3efe6]">
+            <span className="font-display font-semibold text-[#0f172a]">
               {level.bossName}
             </span>
-            <span className="text-[#e11d48]">{bossHpPercent}% HP</span>
+            <span className="font-semibold text-[#be123c]">{bossHpPercent}% HP</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-[#0f172a]/10">
             <div
-              className="h-full bg-[#e11d48] transition-all duration-300"
+              className="h-full bg-[#be123c] transition-all duration-150"
               style={{ width: `${bossHpPercent}%` }}
             />
           </div>
@@ -366,16 +366,16 @@ export function GameplayArena({
         <form
           onSubmit={handleSubmit}
           className={cn(
-            "glass-panel mt-5 rounded-3xl p-6 text-center transition-colors sm:p-8",
-            feedback === "correct" && "border-[#2dd4bf]",
-            feedback === "wrong" && "border-[#e11d48]"
+            "mt-5 rounded-3xl border-2 border-transparent bg-white/88 p-6 text-center shadow-[0_16px_40px_rgba(15,23,42,0.08)] transition-colors duration-150 sm:p-8",
+            feedback === "correct" && "border-[#0f766e]",
+            feedback === "wrong" && "border-[#be123c]"
           )}
         >
-          <p className="text-xs tracking-[0.2em] text-[#9aa3b2] uppercase">
+          <p className="text-xs font-medium tracking-[0.2em] text-[#475569] uppercase">
             Challenge {index + 1} of {questions.length}
           </p>
 
-          <p className="font-display mt-3 text-4xl font-semibold tracking-wide text-[#f3efe6] sm:text-5xl">
+          <p className="font-display mt-3 text-4xl font-semibold tracking-wide text-[#0f172a] sm:text-5xl">
             {currentQuestion.prompt}
           </p>
 
@@ -403,11 +403,11 @@ export function GameplayArena({
                 }
               }}
               placeholder="Answer"
-              className="w-full rounded-xl border border-[#d4af37]/30 bg-[#0a0d12] px-4 py-3 text-center font-display text-2xl text-[#f3efe6] placeholder:text-[#9aa3b2]/40 focus:border-[#d4af37] focus:outline-none"
+              className="w-full rounded-xl border border-[#0f172a]/15 bg-white px-4 py-3 text-center font-display text-2xl text-[#0f172a] placeholder:text-[#64748b]/60 focus:border-[#a67c1e] focus:outline-none"
             />
             <button
               type="submit"
-              className="gold-glow shrink-0 rounded-xl bg-[#d4af37] px-5 py-3.5 text-xs font-semibold tracking-[0.16em] text-[#0a0d12] uppercase"
+              className="gold-glow shrink-0 rounded-xl bg-[#a67c1e] px-5 py-3.5 text-xs font-semibold tracking-[0.16em] text-white uppercase transition-transform active:scale-95"
             >
               Cast
             </button>
@@ -415,13 +415,13 @@ export function GameplayArena({
 
           {/* Progressive Hint & Explanation */}
           {mistakesOnCurrent === 1 && (
-            <p className="mt-4 text-sm text-[#d4af37]">
+            <p className="mt-4 text-sm font-medium text-[#a67c1e]">
               Hint: {currentQuestion.hint}
             </p>
           )}
           {mistakesOnCurrent >= 2 && (
-            <div className="mx-auto mt-4 max-w-md rounded-xl bg-[#0a0d12]/80 p-4 text-left text-xs text-[#f3efe6]/85 border border-[#d4af37]/20">
-              <p className="font-semibold text-[#d4af37] uppercase tracking-wider mb-1.5">
+            <div className="mx-auto mt-4 max-w-md rounded-xl border border-[#a67c1e]/25 bg-[#f8f7f4] p-4 text-left text-xs text-[#334155]">
+              <p className="font-semibold text-[#a67c1e] uppercase tracking-wider mb-1.5">
                 Sutra Breakdown
               </p>
               <ul className="space-y-1">
@@ -436,21 +436,21 @@ export function GameplayArena({
 
       {/* Pause Modal */}
       {paused && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 px-6 backdrop-blur-sm">
-          <div className="glass-panel w-full max-w-sm rounded-3xl p-8 text-center">
-            <h3 className="font-display text-2xl text-[#f3efe6]">Paused</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0f172a]/50 px-6">
+          <div className="w-full max-w-sm rounded-3xl bg-white p-8 text-center shadow-2xl">
+            <h3 className="font-display text-2xl font-semibold text-[#0f172a]">Paused</h3>
             <div className="mt-6 flex flex-col gap-3">
               <button
                 type="button"
                 onClick={() => setPaused(false)}
-                className="rounded-full bg-[#d4af37] py-3 text-xs font-semibold tracking-[0.18em] text-[#0a0d12] uppercase"
+                className="rounded-full bg-[#a67c1e] py-3 text-xs font-semibold tracking-[0.18em] text-white uppercase transition-transform active:scale-95"
               >
                 Resume
               </button>
               <button
                 type="button"
                 onClick={onExit}
-                className="rounded-full border border-white/15 py-3 text-xs font-semibold tracking-[0.18em] text-[#f3efe6] uppercase"
+                className="rounded-full border border-[#0f172a]/15 py-3 text-xs font-semibold tracking-[0.18em] text-[#0f172a] uppercase transition-colors hover:bg-[#f8f7f4]"
               >
                 Exit to Map
               </button>

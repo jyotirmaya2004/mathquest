@@ -20,14 +20,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: var(--bg-base);
   color: var(--text-primary);
 }
 
 body {
   background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 45%, #bae6fd 100%);
-  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--text-primary);
   font-family: var(--font-plus-jakarta), system-ui, sans-serif;
   line-height: 1.6;
@@ -45,7 +44,7 @@ body {
 }
 
 .glass-panel {
-  background: transparent;
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .gold-glow {

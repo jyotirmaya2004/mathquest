@@ -1,0 +1,61 @@
+{
+  "techniqueId": "square-ending-in-5",
+  "practice": [
+    {
+      "id": "sq5-001",
+      "question": "15²",
+      "answer": 225,
+      "difficulty": 1,
+      "hint": "Multiply 1 by its successor 2, then append 25."
+    },
+    {
+      "id": "sq5-002",
+      "question": "25²",
+      "answer": 625,
+      "difficulty": 1,
+      "hint": "Multiply 2 by 3 and append 25."
+    },
+    {
+      "id": "sq5-003",
+      "question": "35²",
+      "answer": 1225,
+      "difficulty": 1,
+      "hint": "Multiply 3 by its successor."
+    },
+    {
+      "id": "sq5-004",
+      "question": "65²",
+      "answer": 4225,
+      "difficulty": 1,
+      "hint": "Calculate 6 × 7 and append 25."
+    },
+    {
+      "id": "sq5-005",
+      "question": "75²",
+      "answer": 5625,
+      "difficulty": 1,
+      "hint": "Calculate 7 × 8 and append 25."
+    },
+    {
+      "id": "sq5-006",
+      "question": "95²",
+      "answer": 9025,
+      "difficulty": 2,
+      "hint": "Multiply 9 by 10 and append 25."
+    },
+    {
+      "id": "sq5-007",
+      "question": "105²",
+      "answer": 11025,
+      "difficulty": 2,
+      "hint": "Multiply 10 by 11 and append 25."
+    },
+    {
+      "id": "sq5-008",
+      "question": "115²",
+      "answer": 13225,
+      "difficulty": 2,
+      "hint": "Multiply 11 by 12 and append 25."
+    }
+  ]
+}

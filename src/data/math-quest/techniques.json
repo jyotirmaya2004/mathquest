@@ -1,0 +1,13 @@
+{
+  "techniques": [
+    {
+      "id": "square-ending-in-5",
+      "levelId": 8,
+      "title": "Square of Numbers Ending in 5",
+      "category": "squares",
+      "difficulty": "beginner",
+      "conceptFile": "squares.json",
+      "questionFile": "squares.json"
+    }
+  ]
+}
